@@ -8,15 +8,7 @@ Pipe = {}
 
     -- Normalize 2.1 filter objects into a string
 function Pipe.getFluidNameFromFilter(filter)
-  if not filter then return nil end
-  local fluid = filter.fluid or filter.name
-  if type(fluid) == "string" then return fluid end
-  if type(fluid) == "table" or type(fluid) == "userdata" then
-    local ok, fluidName = pcall(function() return fluid.name end)
-    if ok and type(fluidName) == "string" then return fluidName end
-  end
-  if type(filter.name) == "string" then return filter.name end
-  return nil
+  return filter and filter.name
 end
 
 local function getFluidSegmentFilterSafe(entity, fluidboxIdx)
@@ -274,7 +266,7 @@ end
 function Pipe.setFluidFilter(entity, fluidName)
   if fluidName then
     setupLinkConnection(entity, fluidName)
-    entity.set_fluid_filter(1, {fluid = fluidName})
+    entity.set_fluid_filter(1, fluidName)
   else
     removeLinkConnection(entity)
     entity.set_fluid_filter(1, nil)
